@@ -545,4 +545,39 @@ judgment is the point, not the tool-use.  *Then* check only the decidable ones:
 
 @@@ -/
 
+inductive Dog where
+| A
+| B
+| C
+| D
+| E
+
+def friendly : Dog → Prop :=
+  fun (d : Dog) => d = Dog.A ∨ d = Dog.E
+
+
+theorem AIsFriendly : friendly Dog.A :=
+  Or.inl (Eq.refl Dog.A)
+
+theorem BIsNotFriendly : ¬ (friendly Dog.B) :=
+  fun (h : friendly Dog.B) =>
+  match h with
+  |Or.inl BeqA => nomatch BeqA
+  |Or.inr BeqE => nomatch BeqE
+
+
+def whiteFur: Dog → Prop :=
+  fun (d: Dog) => d = Dog.A ∨ d = Dog.C
+
+theorem CIsWhite : whiteFur Dog.C :=
+  Or.inr rfl
+
+def friendlyAndWhite (d: Dog) := friendly d ∧ whiteFur d
+
+theorem AIsWhite : whiteFur Dog.A:=
+  Or.inl rfl
+
+example: friendly Dog.A ∧ whiteFur Dog.A :=
+  And.intro AIsFriendly AIsWhite
+
 end E17
