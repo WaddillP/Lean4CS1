@@ -580,4 +580,17 @@ theorem AIsWhite : whiteFur Dog.A:=
 example: friendly Dog.A ∧ whiteFur Dog.A :=
   And.intro AIsFriendly AIsWhite
 
+-- complement: a dog is in friendlyᶜ iff it is NOT friendly, i.e. ¬ friendly d
+def notFriendly : Dog → Prop :=
+  fun (d : Dog) => ¬ friendly d
+
+theorem BIsNotFriendly' : notFriendly Dog.B :=
+  BIsNotFriendly   -- notFriendly Dog.B unfolds to ¬ friendly Dog.B, already proved above
+
+-- or work with the complement of friendly-as-a-set directly (via mem_compl_iff from earlier)
+def friendlySet : Set Dog := friendly
+
+theorem BInFriendlyCompl : Dog.B ∈ friendlySetᶜ :=
+  BIsNotFriendly
+
 end E17
